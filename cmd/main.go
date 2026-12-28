@@ -15,5 +15,6 @@ func main() {
 	router.GET("/pizzas/:id", handler.GetPizzasById)
 	router.DELETE("/pizzas/:id", handler.DeletePizzaById)
 	router.PUT("/pizzas/:id", handler.EditarPizzaById)
+	router.POST("/pizzas/:id/reviews", handler.PostReview)
 	router.Run()
 }
