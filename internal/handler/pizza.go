@@ -3,6 +3,7 @@ package handler
 import (
 	"pizzaria/internal/data"
 	"pizzaria/internal/models"
+	"pizzaria/internal/service"
 	"strconv"
 
 	"github.com/gin-gonic/gin"
@@ -22,6 +23,12 @@ func CreatePizzas(ctx *gin.Context) {
 		})
 		return
 	}
+
+	if err := service.ValidatePizzaPrice(&newPizza); err != nil {
+		ctx.JSON(401, gin.H{"erro": err.Error()})
+		return
+	}
+
 	newPizza.ID = len(data.Pizzas) + 1
 	data.Pizzas = append(data.Pizzas, newPizza)
 	data.SavePizza()
@@ -79,6 +86,11 @@ func EditarPizzaById(ctx *gin.Context) {
 	var updatedPizza models.Pizza
 	if err := ctx.ShouldBindJSON(&updatedPizza); err != nil {
 		ctx.JSON(400, gin.H{"erro": err.Error()})
+		return
+	}
+
+	if err := service.ValidatePizzaPrice(&updatedPizza); err != nil {
+		ctx.JSON(401, gin.H{"erro": err.Error()})
 		return
 	}
 
